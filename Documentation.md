@@ -2,7 +2,7 @@
 
 #### om.core
 
-* [라이프사이클 프로토콜](#life-cycle-protocols)
+* [라이프사이클 프로토콜](#라이프사이클-프로토콜)
   * [IInitState](#iinitstate)
   * [IWillMount](#iwillmount)
   * [IDidMount](#ididmount)
