@@ -2,7 +2,7 @@
 
 #### om.core
 
-* [Life Cycle Protocols](#life-cycle-protocols)
+* [라이프사이클 프로토콜](#life-cycle-protocols)
   * [IInitState](#iinitstate)
   * [IWillMount](#iwillmount)
   * [IDidMount](#ididmount)
@@ -14,7 +14,7 @@
   * [IRenderState](#irenderstate)
   * [IDisplayName](#idisplayname)
   * [IWillUnmount](#iwillunmount)
-* [Functions](#functions)
+* [함수](#functions)
   * [get-props](#get-props)
   * [get-state](#get-state)
   * [get-shared](#get-shared)
@@ -36,7 +36,7 @@
   * [root-cursor](#root-cursor)
   * [ref-cursor](#ref-cursor)
   * [observe](#observe)
-* [Macros](#macros)
+* [매크로](#macros)
   * [component](#component)
 
 #### om.dom
@@ -46,7 +46,7 @@
 
 # om.core
 
-## Life Cycle Protocols
+## 라이프사이클 프로토콜
 
 The Om life cycle protocols map more or less directly to the life
 cycle API present in Facebook's React.
@@ -76,8 +76,7 @@ should be stored in component local state - `om.core/IInitState` or
   (init-state [this]))
 ```
 
-Called only once on an Om component. Implementations should return a map
-of initial state.
+Om 컴포넌트에서 한번만 불린다. state 초기화 값을 맵으로 리턴하는 함수를 구현해야 한다.
 
 ```clj
 (defn my-widget [data owner]
