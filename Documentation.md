@@ -48,12 +48,11 @@
 
 ## 라이프사이클 프로토콜
 
-The Om life cycle protocols map more or less directly to the life
-cycle API present in Facebook's React.
+Om 라이프사이클 프로토콜은 Facebook React에 있는 라이프사이클 프로토콜에 거의 대응 된다.
 
-Om component functions return `reify` instances that implement the Om
-life cycle protocols. When `this` is used in a lifecycle protocol it refers
-to the reify instance. As a rule of thumb it is not needed and can be discarded.
+Om 컴포넌트 함수는 Om 라이프사이클 프로토콜들을 구현한 `reify` 인스턴스를 리턴한다.
+라이프사이클 프로토콜 안에서 `this` 파라미터는 `reify` 인스턴스 자체를 가리킨다.
+경험적으로 봤을 때 필요하지 않은 경우가 많기 때문에 대부분 무시(`_`)하고 사용한다.
 
 ```clj
 (defn my-widget [data owner]
@@ -63,11 +62,9 @@ to the reify instance. As a rule of thumb it is not needed and can be discarded.
       (dom/h1 nil "Hello world!"))))
 ```
 
-It's important to understand the `my-widget` will be called many
-times. Thus it's an anti-pattern to wrap `reify` in a `let` to
-allocate stateful entities like core.async channels. Stateful entities
-should be stored in component local state - `om.core/IInitState` or
-`om.core/IWillMount` are good places to do this.
+여기서 `my-widget`이 여러번 불 릴 수 있다는 점을 명시해야 한다.
+그래서 상태가 있는 core.async 채널 같은 값을 `let`으로 바인딩해 `reify`를 감싸는 것은 좋지 않는 방법이다. 
+상태가 있는 값은 컴포넌트의 로컬 state에 보관 해야한다. - `om.core/IInitState`나 `om.core/IWillMount`는 이런 작업을 하기 좋은 곳이다.
 
 ### IInitState
 
@@ -95,6 +92,8 @@ Om 컴포넌트에서 한번만 불린다. state 초기화 값을 맵으로 리�
 (defprotocol IWillMount
   (will-mount [this]))
 ```
+
+컴포넌트가 DOM에 마운트 될때 한번 만 불린다.
 
 Called once when the component is about to be mounted into the DOM. A
 useful place to establish persistent information and control like
