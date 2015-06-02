@@ -122,11 +122,11 @@ that needs the DOM to be present.
 You should only implement this if you really know what you're
 doing. Even then you probably shouldn't.
 
-Implementations should return a boolean value. If true then the
-component's `om.core/IRender` or `om.core/IRenderState` implementation
-will be called. This provides the opportunity to prevent components
-from re-rendering in response to certain changes in app (props) or local
-state. Please note that preventing components from re-rendering
+이 함수는 불리언 값을 리턴 해야된다. 만약 true를 리턴하면 컴포넌트에 있는 `om.core/IRender` 
+또는 `om.core/IRenderState`가 불린다.
+여기서는 로컬 state나 프로퍼티(props)가 변경되어 다시 랜더링 되는 것을 막을 수 있다.
+
+ Please note that preventing components from re-rendering
 in response to props or state change could result in the DOM being out
 of sync with application or local state. 
 
