@@ -93,7 +93,7 @@ Om 컴포넌트에서 한번만 불린다. state 초기화 값을 맵으로 리�
   (will-mount [this]))
 ```
 
-컴포넌트가 DOM에 마운트 될때 한번 만 불린다.
+컴포넌트가 DOM에 마운트 될 때 한번 만 불린다.
 
 Called once when the component is about to be mounted into the DOM. A
 useful place to establish persistent information and control like
@@ -106,7 +106,8 @@ core.async channels and go loops.
   (did-mount [this]))
 ```
 
-Called once when the component has been mounted into the DOM. The DOM node associated with this component can be retrieved by using `(om.core/get-node owner)`.
+컴포넌트가 DOM에 마운트 되고 나서 한번 만 불린다.
+컴포넌트와 마운트 된 DOM 노드는 `(om.core/get-node owner)` 함수로 가져올 수 있다.
 
 This is a good place to initialize persistent information and control
 that needs the DOM to be present.
