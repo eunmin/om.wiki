@@ -320,8 +320,7 @@ WARNING: Use of undeclared Var om-tut.core/display-name at line 30 src/om_tut/co
 
 ## 첫 Om 컴포넌트 개선
 
-
-Let's try deleting contacts. Change `contact-view` to the following:
+연락처를 삭제 기능을 추가하기 위해 `contact-view`를 다음과 같이 고친다:
 
 ```clj
 (defn contact-view [contact owner]
@@ -333,16 +332,14 @@ Let's try deleting contacts. Change `contact-view` to the following:
         (dom/button nil "Delete")))))
 ```
 
-Save it. You should see delete
-buttons now, however clicking on them won't do anything.
+저장하고 나면 삭제 버튼이 생기지만 클릭해도 아무 반응이 없을 것이다.
 
-Contacts don't need to be able to delete themselves, however they should
-be able to communicate to some entity that does have that power.
+연락처는 연락처 자신을 삭제할 수 없지만 다른 컴포넌트 통신할 수 있는 강력한 기능을 가지고 있다.
 
-## Intercomponent communication
+## 컴포넌트간 통신
 
-For communication between components we will use core.async
-channels. Change your namespace form to the following:
+컴포넌트간에 통신을 하기 위해서 core.async 채널을 사용할 것이다.
+네임스페이스를 다음과 같이 고친다:
 
 ```clj
 (ns ^:figwheel-always om-tut.core
@@ -352,10 +349,7 @@ channels. Change your namespace form to the following:
             [cljs.core.async :refer [put! chan <!]]))
 ```
 
-Save your file and refresh the browser. (Note: as we have changed
-the namespace form and added a dependency in `project.clj` you will
-need to stop/restart the `lein figwheel` process). Change
-`contact-view` to the following:
+파일을 저장하고 브라우저를 새로고침 한다. (노트: 네임스페이스에 디팬던시를 추가했기 때문에 `lein figwheel` 프로세스를 다시 시작해야한다.) `contact-view`를 다음과 같이 고친다:
 
 ```clj
 (defn contact-view [contact owner]
@@ -367,14 +361,11 @@ need to stop/restart the `lein figwheel` process). Change
         (dom/button #js {:onClick (fn [e] (put! delete @contact))} "Delete")))))
 ```
 
-We've changed `om/IRender` to `om/IRenderState`. This is because we
-will receive the delete notification channel as part of our component
-state. We've also added a `onClick` handler to the button which writes
-the contact onto the channel. This is actually a bug as we will soon
-see.
+컴포넌트 state 중 삭제 알림 채널을 받기 위해 `om/IRender`를 `om/IRenderState`로 고쳤다.
+채널에 연락처를 보내기 위해서 `onClick` 핸들러를 추가했다.
+곧 이 코드가 문제가 있음을 보게될 것이다.
 
-Change `contacts-view` to the following. It's a big change, don't
-worry we'll walk through all of it.
+`contacts-view`를 다음과 같이 고친다. 많이 고쳐지는데 다 설명할 것이니 걱정하지 말라.
 
 ```clj
 (defn contacts-view [data owner]
@@ -399,23 +390,21 @@ worry we'll walk through all of it.
             {:init-state {:delete delete}}))))))
 ```
 
-**Reminder:** Notice that we're using `vec` to transform the result of `remove` (a lazy sequence) back into a vector, consistent with our aforementioned rule that state should only consist of associative data structures like maps and vectors. 
+**복습:** `remove` (lazy 시퀀스) 결과를 백터로 만들기 위해 `vec`함수를 사용했다.
+앞서 이야기 한것 처럼 state 값은 맵이나 백터여야 하기 때문이다.
 
-First we set the initial state by implementing `om/IInitState`. We
-just allocate a core.async channel. It's extremely important we don't
-do this in a `let` binding around `reify`. This is a common
-mistake. Remember the `contacts-view` function will potentially be
-invoked many, many times. We also change `om/IRender` to
-`om/IRenderState` as we want to get the delete channel so we can pass
-it down.
+먼저 `om/IInitState`를 구현해 state의 초기 값을 설정했다.
+초기 값에는 core.async 채널을 생성했다.
+여기서 엄청 중요한 사실이 있는데 이 값을 `let`으로 바인딩 해서 `reify`를 감싸면 안된다.
+많이 하게 되는 실수 중 하나다.
+`contacts-view` 함수는 여러번 호출 될 수 있다는 것을 항상 염두하라.
+삭제 채널을 얻기위해 `om/IRender`도 `om/IRenderState`로 바꿨다.
 
-We then implement `om/IWillMount` so that we can establish a go loop
-that will listen for events from the children contact views. If we get
-a delete event, we remove the associated contact from the application state
-with `om.core/transact!`. You should now be able to delete people from the
-contact list.
+다음은 하위의 contact 뷰의 이벤트를 받기위해 go loop를 설정한 `om/IWillMount`를 구현했다.
+삭제 이벤트가 오게 되면 `om.core/transact!` 함수로 어플리케이션 state에서 관련된 연락처를 삭제한다.
+이제 연락처 목로겡서 특정 연락처를 삭제 할 수 있다.
 
-## Adding Contacts
+## 연락처 추가
 
 Let's modify our application so we can add new contacts. Change the
 top namespace form to the following, restart `lein figwheel`, and refresh your browser:
