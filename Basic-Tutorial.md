@@ -622,6 +622,7 @@ React에 비해 조금 떨어져 보인다고 느낄 수 있다. 이것은 React
 
 ## Higher Order Components
 
+
 The most powerful components are those whose sub-components can be
 parameterized. In order to focus on this concept let's leave aside user
 input and other complications for now. As a challenge you should try
