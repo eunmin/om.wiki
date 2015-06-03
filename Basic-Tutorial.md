@@ -620,7 +620,7 @@ attempt to enter a number. Pretty slick.
 React에 비해 조금 떨어져 보인다고 느낄 수 있다. 이것은 React 내부와 Om의 requestAnimationFrame 랜더링에 대한
 최적화 부분이 충돌하는 부분이다.
 
-## Higher Order Components
+## 더 복잡한 컴포넌트
 
 
 The most powerful components are those whose sub-components can be
