@@ -235,18 +235,16 @@ Om을 사용하면 클로저스크립트 언어를 가지고 유저인터페이�
 
 ## 첫 Om 컴포넌트
 
-Change `<div id="app0"></div>` to `<div id="contacts"></div>`, remove
-`stripe` from `src/om_tut/core.cljs` and save.
+`<div id="app0"></div>`를 `<div id="contacts"></div>`로 바꾸고 `src/om_tut/core.cljs`에서 `stripe`를 지우자.
 
-Change the `om/root` expression to the following, don't save it
-yet since we haven't defined `contacts-view`.
+`om/root` 구문을 아래처럼 고치고 저장하지 않는다. 아직 `contacts-view`를 정의하지 않았기 때문에 저장하면 안된다.
 
 ```clj
 (om/root contacts-view app-state
   {:target (. js/document (getElementById "contacts"))})
 ```
 
-Let's edit `app-state` so it looks like this:
+`app-state`를 아래와 같이 고친다:
 
 ```clj
 (defonce app-state
@@ -260,7 +258,7 @@ Let's edit `app-state` so it looks like this:
       {:first "Lem" :middle-initial "E" :last "Tweakit" :email "morebugs@mit.edu"}]}))
 ```
 
-After `app-state` let's add the following code:
+`app-state` 다음에 아래 코드를 추가한다:
 
 ```clj
 (defn contacts-view [data owner]
@@ -273,14 +271,12 @@ After `app-state` let's add the following code:
           (om/build-all contact-view (:contacts data)))))))
 ```
 
-In order to build an Om component we must use `om.core/build` for a
-single component and `om.core/build-all` to build many components. In
-this case we want to display a contact list so we want to use
-`om.core/build-all`. `contacts-view` returns a `div` with a `h2` and
-`ul` tag in it. We want to render several `li` elements so we call
-`apply` on `dom/ul`.
+Om 컴포넌트를 구성하기 위해서 하나의 컴포넌트에는 `om.core/build`, 여러개의 컴포넌트에는 `om.core/build-all`를 사용한다.
+여기에서는 여러개의 연락처를 보여주기 위해 `om.core/build-all`를 사용했다.
+`contacts-view`는 `h2`와 `ul`를 포함하는 `div`를 리턴한다.
+여러개의 `li`를 랜더링하기 위해 `dom/ul` 안에서 `apply`를 불렀다.
 
-Let's write `contact-view` now and add it after `contacts-view`.
+이제 `contacts-view` 아래 `contact-view`를 작성한다.
 
 ```clj
 (defn contact-view [contact owner]
@@ -290,30 +286,26 @@ Let's write `contact-view` now and add it after `contacts-view`.
       (dom/li nil (display-name contact)))))
 ```
 
-Now save the file and reload the browser. You'll see no changes and
-some errors in the the browser console or in the same screen (look for
-the yellow message in the bottom). Figwheel refuses to load code that
-has warnings. Go to the console: 
+파일을 저장하고 브라우저를 새로고침 한다. 
+변경된 것이 없고 브라우저 콘솔 창 같은 곳에 에러 메시지가 표시될 것이다.
+Figwheel는 다음과 같은 경고 때문에 코드를 로드하지 않았다. 콘솔을 보자:
 
 ```
 WARNING: Use of undeclared Var om-tut.core/contact-view at line 24 src/om_tut/core.cljs
 WARNING: Use of undeclared Var om-tut.core/display-name at line 30 src/om_tut/core.cljs
 ```
+`contact-view`가 정의 되지 않았다는 경고는 `contact-view`가 `contacts-view` *이후*에 정의 되었기 때문이다.
 
-It warns that `contact-view` is undefined, because it's defined *after* `contacts-view`. 
-
-So let's move it before and save it again to check that the warning is gone and we only have the warning about the actually missing `display-name` function.
-
-So now for `display-name`. Let's add it *before* `contact-view`.
+`contact-view`를 `contacts-view`위로 옮기고 나면 `display-name` 함수가 없다는 에러만 남는다.
+`display-name` 함수를 `contact-view` 위 쪽에 작성한다.
 
 ```clj
 (defn display-name [{:keys [first last] :as contact}]
   (str last ", " first (middle-name contact)))
 ```
 
-Here we get a taste of map destructuring. Pretty handy. Finally let's
-write the `middle-name` helper, it should come before `display-name`
-in your file.
+여기서 맵 디스트럭처링을 볼 수 있다. 매우 편리한 기능이다. 
+끝으로 `middle-name` 핼퍼 함수 `display-name` 함수 위에 작성한다.
 
 ```clj
 (defn middle-name [{:keys [middle middle-initial]}]
@@ -322,11 +314,12 @@ in your file.
     middle-initial (str " " middle-initial ".")))
 ```
 
-Again some map destructuring.
+다시 맵을 디스트럭처링 했다.
 
-After you save you should see the list of contacts.
+저장하고 나면 연락처 목록을 볼 수 있다.
 
-## Enhancing your first Om component
+## 첫 Om 컴포넌트 개선
+
 
 Let's try deleting contacts. Change `contact-view` to the following:
 
