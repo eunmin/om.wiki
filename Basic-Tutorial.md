@@ -81,9 +81,9 @@ atom 안에 있는 모든 것들은 클로저스크립트 맵 또는 백터 같�
 
 ### om.core/root
 
-`om.core/root` (which is aliased to `om/root` here), establishes an
-Om rendering loop on a specific element in the DOM. The `om.root`
-expression in the tutorial at this point looks like this:
+
+`om.core/root` (여기서는 `om/root`로 별칭을 사용)는 DOM의 특정 엘리먼트에 Om 랜더링 루프를 설정한다.
+이 예제에서 사용하는 `om.root` 패턴은 다음과 같다:
 
 ```clj
 (om/root
@@ -96,28 +96,24 @@ expression in the tutorial at this point looks like this:
   {:target (. js/document (getElementById "app"))})
 ```
 
-`om.core/root` is idempotent; that is, it's safe to evaluate it
-multiple times (that is why we don't need `defonce`). It takes three
-arguments. The first argument is a function that takes the application
-state data and the backing React component, here called `owner`. This
-function must return an Om component - i.e. a model of the
-`om/IRender` interface, like `om.core/component` macro generates. The
-second argument  is the application state atom. The third argument 
-is a map; it must contain a `:target` DOM node key value pair. It also
-takes other interesting options which will be covered later.
+`om.core/root`는 멱등성을 가진다. 즉 여러번 함수가 호출 되더라도 안전하다(그래서 `defonce`를 사용하지 않았다).
+이 함수는 세 개의 아규먼트를 가진다.
+첫번째 아규먼트는 어플리케이션 state 데이터와 React 컴포넌트(여기서는 `owner`라고 부른다)를 파라미터로 받는 함수이다.
+이 함수는 `om.core/component` 매크로로 생성된 `om/IRender` 인터페이스를 구현한 모델 같은 Om 컴포넌트를 리턴해야 한다.
+두번째 아규먼트는 어플리케이션 state atom이다. 
+세번째 아규먼트는 `:target`키와 DOM 노드 값을 가지는 맵이어야 한다.
+추가 옵션 값을 받을 수 있는데 나중에 설명한다.
 
-There can be multiple roots. Edit `resources/public/index.html`, replace `<div
-id="app"><h2>Figwheel..</h2><p>Checkout..</p></div>` with the following:
+root는 여러개가 될 수 있다. `resources/public/index.html` 파일을 열어 `<div
+id="app"><h2>Figwheel..</h2><p>Checkout..</p></div>` 이 부분을 아래와 같이 고친다:
 
 ```html
 <div id="app0"></div>
 <div id="app1"></div>
 ```
 
-You need to refresh the browser after changing `resources/public/index.html`
-since Figwheel doesn't handle HTML reloading. And edit
-`src/om_tut/core.cljs` replacing the `om/root` expression
-with the following:
+Figwheel는 HTML 리로딩 기능은 없기 때문에 `resources/public/index.html`를 수정하고 나서 브라우저를 새로고침 해줘야한다.
+그 다음에 `src/om_tut/core.cljs` 파일에 `om/root` 부분을 다음과 같이 고친다:
 
 ```clj
 (om/root
@@ -127,35 +123,32 @@ with the following:
   {:target (. js/document (getElementById "app0"))})
 ```
 
-Refresh your browser. You should see just one `h2` tag on the
-page. Copy and paste the `om/root` expression and edit the second
-one to look like the following:
+브라우저를 새로고침 하면 페이지에 `h2` 태그 하나가 나타날 것이다.
+`om/root` 구문을 복사 붙여넣기 해서 아래와 같이 고친다:
 
 ```clj
 (om/root
   (fn [data owner]
     (om/component (dom/h2 nil (:text data))))
   app-state
-  {:target (. js/document (getElementById "app1"))}) ;; <-- "app0" to "app1"
+  {:target (. js/document (getElementById "app1"))}) ;; <-- "app0"를 "app1"로
 ```
 
-You should see the second `h2` tag magically appear after saving.
+저장하고 나면 자동으로 두번째 `h2` 태그가 보일 것이다.
 
-Evaluate this in the REPL:
+REPL에서 실행하기:
 
 ```clj
 om-tut.core=> (swap! app-state assoc :text "Multiple roots!")
 ```
 
-You should see both `h2` tags update on the fly. Multiple roots are
-fully supported and synchronized to render on the same
-`requestAnimationFrame`.
+두 `h2` 태그 모두 바로 업데이트 될 것이다. 
+두 개의 root를 잘 지원하고 같은 `requestAnimationFrame`으로 랜더링이 동기화 된다.
 
-Before proceeding remove the `<div id="app1"></div>` from
-`resources/public/index.html` and remove the second `om/root`
-expression. Save and refresh the browser.
+`resources/public/index.html` 파일에서 `<div id="app1"></div>`를 지우기 전에 두번째 `om/root` 구문을 삭제한다.
+저장하고 브라우저를 새로고침 한다.
 
-## Rendering a list of things
+## 여러개의 항목을 랜더링하기
 
 Change the `app-state` expression to the following and refresh the browser:
 
