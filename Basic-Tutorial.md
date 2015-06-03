@@ -406,8 +406,8 @@ WARNING: Use of undeclared Var om-tut.core/display-name at line 30 src/om_tut/co
 
 ## 연락처 추가
 
-Let's modify our application so we can add new contacts. Change the
-top namespace form to the following, restart `lein figwheel`, and refresh your browser:
+새로운 연락처를 추가할 수 있게 어플리케이션을 고쳐보자. 
+최상위 네임스페이스를 다음과 같이 고치고 `lein figwheel`를 재시작하고 브라우저도 재시작한다:
 
 ```clj
 (ns ^:figwheel-always om-tut.core
@@ -419,7 +419,7 @@ top namespace form to the following, restart `lein figwheel`, and refresh your b
             [clojure.string :as string]))
 ```
 
-Let's add a new function called `parse-contact` and save it.
+`parse-contact` 함수를 추가하고 저장한다.
 
 ```clj
 (defn parse-contact [contact-str]
@@ -433,29 +433,25 @@ Let's add a new function called `parse-contact` and save it.
         (>= c 2) (assoc :middle middle)))))
 ```
 
-There are of course many ways to write `parse-contact` and this is not
-particularly the best way, however it illustrates many common
-idioms. If you're not experienced with Clojure or ClojureScript it's
-worth taking the time to understand it before proceeding.
+`parse-contact`를 작성하는 방법은 여러가지가 있을 수 있고 위의 방법이 최선은 아니다. 하지만 어떤 동작을 하는지 대충 감을 잡을 수 있을 것이다. 클로저나 클로저스크립트에 익숙하지 않다면 익히는데 도움이 될 것이다.
 
-Try it on some input!
+인풋 값 넣고 확인해 보자.
 
 ```clj
 (in-ns 'om-tut.core)
 (parse-contact "Gerald J. Sussman")
 ```
 
-If Figwheel throws a ReferenceError with the message `clojure is not
-defined` or `string is not defined`, shut down the REPL. Then enter the command:
+Figwheel이 `clojure is not defined`나 `string is not defined`과 같은 메시지로
+ReferenceError 예외를 발생 시킨다면 REPL를 끄고 다음 커맨드를 입력한다:
 
 ```
 lein clean
 ```
 
-... restarting Figwheel and refreshing the browser will clear the problem.
+... Figwheel를 재시작하고 브라우저를 새로고침하면 문제가 해결된다.
 
-Once you've seen that it basically works, let's write `add-contact`. It
-should look like the following:
+기본 작업에서 본 것 처럼 `add-contact`를 다음과 같이 작성한다:
 
 ```clj
 (defn add-contact [data owner]
@@ -466,9 +462,8 @@ should look like the following:
       (om/transact! data :contacts #(conj % new-contact)))))
 ```
 
-We need to use `om.core/get-node` so that we can extract the value
-from the text field. We'll see how we set this up, your contacts view
-should look like the following:
+텍스트 필드에서 값을 가져오기 위해 `om.core/get-node`를 사용했다.
+contacts 뷰를 다음과 같이 작성한다:
 
 ```clj
 (defn contacts-view [data owner]
@@ -496,19 +491,13 @@ should look like the following:
           (dom/button #js {:onClick #(add-contact data owner)} "Add contact"))))))
 ```
 
-Notice that the input field specified `:ref`, this is a feature of
-React for the few cases where you need direct access to a DOM node.
+텍스트 필드에 `:ref`를 보자. 이것은 DOM 노드에 바로 접근하기 위해 React가 제공하는 기능이다.
 
-Save the file. You should now be able to add contacts as long as you
-provide at least a first and last name.
+파일을 저장하고 성과 이름을 입력하면 연락처를 추가할 수 있다.  
 
-This is a lot of information. As a challenge I recommend trying to
-clear the text field when a real contact has been added. This is
-harder than it looks so don't get discouraged. If you spend more than
-15, 20 minutes on it feel free to proceed to the next section and
-we'll show how to do it.
+내용이 많으니 좀 쉬었다 하자...
 
-## Dealing with text input fields
+## 텍스트 필드 다루기
 
 React's declarative model, and thus Om's, makes dealing with input
 both a little more challenging, but also more flexible. The "easiest"
