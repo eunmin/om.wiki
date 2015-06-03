@@ -73,17 +73,11 @@ om-tut.core=> (swap! app-state assoc :text "Do it live!")
 
 ## Om basics
 
-In Om the application state is held in an `atom`, the one reference
-type built into ClojureScript. If you change the value of the atom via
-`swap!` or `reset!` this will always trigger a re-render of any Om
-roots attached to it (we'll explain this in a second). You can think
-of this atom as the database of your client side 
-application. Everything in the atom should be an associative data
-structure - either a ClojureScript map or indexed sequential data
-structure such as a vector (but not a set). This means you should
-never put lists or lazy sequences into the application state. It's
-particularly easy to forget this when updating indexed sequences in
-the application state.
+Om에서 어플리케이션 state는 클로저스크립트에 있는 참조 타입인 `atom`에 저장된다.
+`swap!`이나 `reset!`으로 어플리케이션 state를 변경하면 항상 Om 루트에 연결된 랜더링 함수가 다시 불린다(아래서 설명할 것이다).
+어플리케이션 state의 atom을 클라이언트에 있는 데이터베이스라고 생각하면 편하다.
+atom 안에 있는 모든 것들은 클로저스크립트 맵 또는 백터 같은 순서가 있는 데이터와 연관되어야 하고 리스트나 lazy 시퀀스를 넣으면 안된다. 
+이런 제약 사항들은 잊어버리기 쉽기 때문에 어플리케이션 state를 변경할 때 주의해야한다.
 
 ### om.core/root
 
