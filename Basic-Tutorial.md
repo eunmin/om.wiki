@@ -495,14 +495,10 @@ contacts 뷰를 다음과 같이 작성한다:
 
 파일을 저장하고 성과 이름을 입력하면 연락처를 추가할 수 있다.  
 
-내용이 많으니 좀 쉬었다 하자...
-
 ## 텍스트 필드 다루기
 
-React's declarative model, and thus Om's, makes dealing with input
-both a little more challenging, but also more flexible. The "easiest"
-way to clear the text field would be by changing `add-contact` to
-the following:
+React의 선언적 모델(Om도 해당)은 입력을 좀 더 유연하고 정교하게 다룰 수 있다.
+텍스트 필드를 초기화 하기 위한 가장 쉬운 방법은 다음과 같이 `add-contact`를 고치는 것이다:
 
 ```clj
 (defn add-contact [data owner]
@@ -513,13 +509,9 @@ the following:
       (set! (.-value input) ""))))
 ```
 
-This works great, but any time you find yourself leaning heavily on
-refs it's probably worth stepping back and considering whether the
-same thing could be accomplished in a more declarative manner.
-
-Since `contacts-view` "owns" the text field we should consider making
-its value a part of `contacts-view`'s local state. Let's change
-`contacts-view` to the following and save it:
+잘 동작한다. 하지만 좀 더 선언적인 스타일로 해결할 수 있는 방법을 고민하는 것이 좋다.
+`contacts-view`가 가지고 있는 텍스트 필드에 `contacts-view`의 로컬 state 값을 만들어 처리하는 방법을 사용해보자.
+`contacts-view`를 다음과 같이 고치고 저장하자:
 
 ```clj
 (defn contacts-view [data owner]
@@ -548,16 +540,14 @@ its value a part of `contacts-view`'s local state. Let's change
           (dom/button #js {:onClick #(add-contact data owner)} "Add contact"))))))
 ```
 
-Try typing in the text field.
+텍스트 필드에 타이핑 해보자.
 
-Yikes! You can no longer enter anything. Let's take a moment to
-consider what's going on.
+아무것도 입력되지 않는다. 왜 그런지 잠간 생각해보자.
 
-We've added a new piece of state to `contacts-view`. Regardless of
-what the user may type we are now setting the value of the input field to
-the value of the `:text` state property. We need to keep this in sync
-with the user input. Let's change `contacts-view` again by adding an
-event listener to watch when the input field changes:
+`contacts-view`에 새로운 state를 추가했다.
+사용자가 텍스트 필드에 값을 입력해도 텍스트 필드의 값은 `:text` state 상태 값을 유지한다.(빈 값)
+따라서 사용자 입력과 동기화 하는 것이 필요하다.
+`contacts-view`에 텍스트 필드의 변경을 감지하는 이벤트 리스너를 추가한다:
 
 ```clj
 (defn contacts-view [data owner]
@@ -588,17 +578,17 @@ event listener to watch when the input field changes:
           (dom/button #js {:onClick #(add-contact data owner)} "Add contact"))))))
 ```
 
-Before saving that, let's add `handle-change` before `contacts-view`:
+저장하기 전에 `contacts-view` 위에 `handle-change`를 추가하자:
 
 ```clj
 (defn handle-change [e owner {:keys [text]}]
   (om/set-state! owner :text (.. e -target -value)))
 ```
 
-Now save all the changes. You should now be able to type in the text
-field again.
+저장하면 모든 것이 반영된다. 이제 텍스트 필드에 다시 입력해보자.
 
-Let's finally add the piece of code that clears the text field. As you see it looks like our first "easy" attempt, except that we're no longer directly manipulating a ref but we're changing the state of the app:
+이제 마지막으로 텍스트 필드를 초기화하는 코드를 추가하지ㅏ.
+처음에 쉬운 방법으로 한것 처럼 ref 값을 가지고 직접 값을 바꾸지 않고 어플리케이션의 상태를 바꿀 것이다:
 
 ```clj
 (defn add-contact [data owner]
@@ -610,10 +600,9 @@ Let's finally add the piece of code that clears the text field. As you see it lo
       (om/set-state! owner :text ""))))
 ```
 
-That seemed like a lot of work for little gain ... except we just saw
-we have really fine grained control over user input entry. For example
-a name can't have a number in it, let's prevent that now by modifying
-`handle-change`:
+작은 동작을 위해 큰일을 한 것 같다.  
+하지만 이런 작업들로 사용자 입력에 대한 세밀한 컨트롤이 가능해졌다.
+예를 들어 이름에 숫자가 들어가면 안된다. 이것을 막는 코드를 작성하기 위해 `handle-change`를 고쳐보자:
 
 ```clj
 (defn handle-change [e owner {:keys [text]}]
@@ -623,14 +612,13 @@ a name can't have a number in it, let's prevent that now by modifying
       (om/set-state! owner :text text))))
 ```
 
+저장하자. 이제 이름에 숫자를 입력하면 변경되지 않는 것을 볼 수 있다.
 Now save. You can type names however no change will occur if you
 attempt to enter a number. Pretty slick.
 
-**Note**: If you are familiar with React you'll notice that this is a
-little bit clunkier than in React, here we have to make sure to set
-the state of the text field even if we don't want it to change. This
-is a side effect of React's internals clashing a bit with Om's
-optimization of always rendering on requestAnimationFrame.
+**노트**: 만약 React에 익숙하다면 텍스트 필드에 변화가 없는데도 state를 설정하는 부분에서 
+React에 비해 조금 떨어져 보인다고 느낄 수 있다. 이것은 React 내부와 Om의 requestAnimationFrame 랜더링에 대한
+최적화 부분이 충돌하는 부분이다.
 
 ## Higher Order Components
 
