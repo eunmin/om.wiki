@@ -71,7 +71,7 @@ nil
 om-tut.core=> (swap! app-state assoc :text "Do it live!")
 ```
 
-## Om basics
+## Om 기본
 
 Om에서 어플리케이션 state는 클로저스크립트에 있는 참조 타입인 `atom`에 저장된다.
 `swap!`이나 `reset!`으로 어플리케이션 state를 변경하면 항상 Om 루트에 연결된 랜더링 함수가 다시 불린다(아래서 설명할 것이다).
@@ -150,17 +150,16 @@ om-tut.core=> (swap! app-state assoc :text "Multiple roots!")
 
 ## 여러개의 항목을 랜더링하기
 
-Change the `app-state` expression to the following and refresh the browser:
+`app-state`이 있는 구문을 다음과 같이 수정하고 브라우저를 새로고침하자:
 
 ```clj
 (defonce app-state (atom {:list ["Lion" "Zebra" "Buffalo" "Antelope"]}))
 ```
 
-If we didn't use `defonce` the state would be restarted each time we change our code because of Figwheel's code reloading. If we wanted to try new code with the current `app-state` it would be impossible.
+만약 `defonce`를 사용하지 않는다면 Figwheel 코드를 리로딩 하는 것 때문에 변경 사항이 생길 때마다 다시 시작해줘야 한다.
+현재의 `app-state` 상태를 유지하면서 변경된 코드를 적용하는 것은 불가능하다.
  
-Change the `om/root` expression to the following and save. Don't bother refreshing,
-[John McCarthy](http://library.stanford.edu/collections/john-mccarthy-papers-0)
-would be pissed! You should see a list of animals now.
+`om/root` 구문을 다음과 같이 변경하고 저장하자. 그러면 동물 리스크가 바로 보일 것이다.
 
 ```clj
 (om/root
@@ -171,10 +170,9 @@ would be pissed! You should see a list of animals now.
   app-state
   {:target (. js/document (getElementById "app0"))})
 ```
-
-You might have noticed that the first argument to `dom/ul` and
-`dom/li` is `nil`. This argument is how you set DOM attributes. Change
-the `om/root` expression to the following and save it:
+`dom/ul`과 `dom/li`의 첫번째 아규먼트가 `nil`인 것을 볼 수 있다.
+이 아규먼트는 DOM의 속성 값들을 설정할 때 사용한다.
+`om/root` 구문을 다음과 같이 고치고 저장하자:
 
 ```clj
 (om/root
@@ -186,42 +184,34 @@ the `om/root` expression to the following and save it:
   {:target (. js/document (getElementById "app0"))})
 ```
 
-If you right click on the list in Google Chrome and select **Inspect
-Element** you should see that the `ul` tag in the DOM does indeed have
-its CSS class attribute set to "animals".
+구글 크롬의 오른쪽 클릭해서 **Inspect Element**를 해보면 `ul` 태그에 CSS 클래스 속성으로 "animals" 값이 있는 것을 볼 수 있다.
+`#js {...}`와 `#js [...]`를 살펴보자. 클로저스크립트는 `#js`를 사용해서 자바스크립트의 데이터 문법을 지원한다.
 
-`#js {...}` and `#js [...]` is what is referred to as a reader
-literal. ClojureScript supports data literals for JavaScript via
-`#js`. 
-
-`#js {...}` is for JavaScript objects:
+`#js {...}`는 자바스클립트 객체이다:
 
 ```clj
-#js {:foo "bar"}  ;; is equivalent to
+#js {:foo "bar"}  ;; 는 다음과 같다
 #js {"foo" "bar"}
 ```
 
-`#js [...]` is for JavaScript arrays:
+`#js [...]`는 자바스크립트의 배열이다:
 
 ```clj
 #js [1 2 3]
 ```
-
-The `#js` reader literal support is shallow, take note of the
-following:
+`#js` 리더 리터럴은 하위의 데이터에는 적용되지 않는다:
 
 ```clj
-#js {:foo [1 2 3]} ;; a JS object with a persistent vector in it
+#js {:foo [1 2 3]} ;; 자바스크립트 객체 안에 백터가 포함된다.
 ```
 
-## Life without a templating language
+## 템플릿 언어를 사용하지 않는 개발
 
-In Om you have the full power of the ClojureScript language when building
-your user interface. At the same time, Om leaves the door open for
-alternate syntaxes for describing the DOM if that's your cup of tea.
+Om을 사용하면 클로저스크립트 언어를 가지고 유저인터페이스를 만들 수 있다.
+다시 말해 DOM을 표현하는데 다른 문법을 필요로 하지않다.
 
-Let's edit our code so we get zebra striping on the list. Let's add a
-helper function `stripe` before the `om/root` expression:
+리스트에 항목별로 다른 색상을 표현해주는 코드를 작성해보자.
+`om/root` 구문 앞에 `stripe` 핼퍼 함수를 추가해보자:
 
 ```clj
 (defn stripe [text bgc]
@@ -229,7 +219,7 @@ helper function `stripe` before the `om/root` expression:
     (dom/li #js {:style st} text)))
 ```
 
-Then change the `om/root` expression to the following and save:
+다음에 `om/root` 구문을 다음과 같이 고치고 저장하자:
 
 ```clj
 (om/root
@@ -241,10 +231,9 @@ Then change the `om/root` expression to the following and save:
   {:target (. js/document (getElementById "app0"))})
 ```
 
-As we can see ClojureScript offers powerful functional tools that put
-most templating languages completely to shame.
+위에서 본것 처럼 대부분의 템플릿 언어에서 제공하는 함수들을 클로저스크립트로 작성할 수 있다.
 
-## Your first Om component
+## 첫 Om 컴포넌트
 
 Change `<div id="app0"></div>` to `<div id="contacts"></div>`, remove
 `stripe` from `src/om_tut/core.cljs` and save.
