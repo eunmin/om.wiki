@@ -845,8 +845,8 @@ class 이름을 수정할 수 있도록 하자. 이를 위해 필요할 때 어�
   (om/set-state! owner :editing false))
 ```
 
-여기 있는 모든 함수들은 이제 작성할 `편집 가능한` 컴포넌트를 만드는데 사용될 것이다.
-`편집 가능한` 이란 자바스크립트 문자열을 받고 편집 가능한 상태를 표시해준다.
+여기 있는 모든 함수들은 이제 작성할 `editable` 컴포넌트를 만드는데 사용될 것이다.
+`editable` 컴포넌트는 자바스크립트 문자열을 받고 편집 가능한 상태를 표시해준다.
 `editable` takes a JavaScript string and presents it while
 also making it editable. 
 이렇게 동작하게 하기 위해 자바스크립트 문자열은 Om 커서 인터페이스의 도움이 필요하다.
@@ -878,11 +878,10 @@ We don't need to implement this ourselves but we do need to make sure that JavaS
   (-value [s] (str s)))
 ```
 
-We'll explain `IValue` in a moment. The ClojureScript compiler will
-emit a warning. Normally you don't want to ignore it but in this case
-we'll make an exception in order to keep the `editable` component as
-simple as possible. Since Figwheel doesn't reload code with warnings
-by default add this piece of configuration to Figwheel on `project.clj`:
+`IValue`에 대해서는 곧 설명할 것이다. 클로저스크립트 컴파일러에서 경고가 날 것이다.
+정상적인 상황이라면 이 경고를 무시하면 안되지만 여기서는 가능한 단순하게 `editable` 컴포넌트를
+만들기 위해서 무시하자.
+Figwheel은 기본적으로 경고가 있는 코드를 다시 로드 하지 않기 때문에 아래와 같이 추가한다:
 
 ```clj
 
@@ -890,11 +889,9 @@ by default add this piece of configuration to Figwheel on `project.clj`:
                           :on-jsload "om-tut-v1.core/on-js-reload" }
 
 ```
+`lein clean`하고 `lein figwheel`를 재시작한다.
 
-Run `lein clean` (just in case) and restart `lein figwheel`.
-
-This is the editable component; this might look like a lot but take a
-moment to read it and you'll see that it's quite simple.
+이것이 `editable` 컴포넌트다. 코드가 많아 보이지만 잠간 시간을 내어 살펴보면 간단하다는 것을 알 수 있다.
 
 ```clj
 (defn editable [text owner]
@@ -918,13 +915,10 @@ moment to read it and you'll see that it's quite simple.
                :onClick #(om/set-state! owner :editing true)}
           "Edit")))))
 ```
+여기서 `om.core/value`를 사용한 것은 React가 자바스크립트 문자열 객체를 다룰 수 없기 때문이다.
+위에서 `IValue`를 구현한 이유다.
 
-We have to use `om.core/value` here because React doesn't know how to
-handle JavaScript String objects. This is also why we implement
-`IValue` above.
-
-We also need to update `professor-view` since the class title might be
-a String object instead of a primitive string:
+class 명이 기본 문자열 대신 자바스크립트 문자열 객체를 사용하도록 `professor-view`를 수정해야한다:
 
 ```clj
 (defn professor-view [professor owner]
@@ -938,7 +932,7 @@ a String object instead of a primitive string:
           (map #(dom/li nil (om/value %)) (:classes professor)))))))
 ```
 
-Let's use `editable` in `classes-view`:
+`classes-view`에서 `editable`을 사용하게 한다:
 
 ```clj
 (defn classes-view [data owner]
