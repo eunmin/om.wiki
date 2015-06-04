@@ -622,15 +622,11 @@ React에 비해 조금 떨어져 보인다고 느낄 수 있다. 이것은 React
 
 ## 더 복잡한 컴포넌트
 
+가장 잘 만들어진 컴포넌트는 하위 컴포넌트를 매개 변수화 할 수 있다.
+이 내용을 알아보기 위해서 사용자 입력과 복잡한 부분은 잠시 잊어 두자.
+이 섹션을 읽고 나서 스스로 이런 기능들을 다시 추가 해보면 좋을것 같다.
 
-The most powerful components are those whose sub-components can be
-parameterized. In order to focus on this concept let's leave aside user
-input and other complications for now. As a challenge you should try
-to re-add these facilities yourself after you've worked through this
-section.
-
-Let's start fresh. Your `resources/public/index.html` should look like the
-following: 
+새롭게 시작한다. `resources/public/index.html` 파일은 다음과 같이 생겼다:
 
 ```html
 <!DOCTYPE html>
@@ -645,7 +641,7 @@ following:
 </html>
 ```
 
-Your source file should look like the following:
+소스 파일은 다음과 같이 생겼다:
 
 ```clj
 (ns ^:figwheel-always om-tut.core
@@ -691,17 +687,15 @@ Your source file should look like the following:
   {:target (. js/document (getElementById "registry"))})
 
 (defn on-js-reload []
-  ;; optionally touch your app-state to force rerendering depending on
-  ;; your application
+  ;; 강제로 다시 랜더링 하려면 어플리케이션에 영향받지 않도록 app-state를 업데이트 해준다.
   ;; (swap! app-state update-in [:__figwheel_counter] inc)
 ) 
 ```
 
-Now what we want is for `registry-view` to render different views for
-different types of people without hardcoding. Here we'll see how
-multimethods in ClojureScript really shine.
+이제 `registry-view`가 사람들의 구분에 따라 하드코딩 없이 다른 뷰가 랜더링 되도록 하려고 한다.
+이를 위해 클로저스크립트 multimethod를 사용할 것이다.
 
-After `display-name` let's write the following:
+`display-name` 다음에 아래 코드를 작성한다:
 
 ```clj
 (defmulti entry-view (fn [person _] (:type person)))
@@ -713,12 +707,10 @@ After `display-name` let's write the following:
   [person owner] (professor-view person owner)) 
 ```
 
-Don't save these yet as we haven't written `student-view` or
-`professor-view`. Take a moment to let the idea sink, we're adding a
-level of indirection so that `entry-view` can delegate to any other
-view as long as we supplied a `defmethod` for it!
+`student-view`와 `professor-view`를 작성하지 않았기 때문에 아직 저장하지 않는다.
+코드를 잠시 살펴 보면 `entry-view`는 `defmethod`에 값에 의해 다른 뷰로 바뀔 수 있도록 한 단계의 코드를 추가했다.
 
-Let's write the underlying views now before `entry-view`:
+`entry-view` 위쪽에 `entry-view`에서 사용하는 뷰들을 작성하자:
 
 ```clj
 (defn student-view [student owner]
@@ -738,8 +730,7 @@ Let's write the underlying views now before `entry-view`:
           (map #(dom/li nil %) (:classes professor)))))))
 ```
 
-Finally let's fix up `registry-view`. It's succinct and we've kept it
-clean of conditionals.
+마지막으로 `registry-view`를 고치자. 조건문이 없는 간결한 구조가 되었다.
 
 ```clj
 (defn registry-view [data owner]
@@ -752,9 +743,9 @@ clean of conditionals.
           (om/build-all entry-view (people data)))))))
 ```
 
-The only missing bit now is the `people` function. We want to make
-sure to render professors with their list of actual class
-titles. Before `registry-view` write the following:
+이제 `people` 함수 만 남았다. person이 교수인 경우에 가지고 있는 class의 title을 표시해 주려고 한다.
+
+`registry-view` 위에 다음과 같이 작성한다:
 
 ```clj
 (defn people [data]
@@ -767,17 +758,16 @@ titles. Before `registry-view` write the following:
                x)))))
 ```
 
-Save everything and you should see the results.
+모두 저장하고 결과를 확인하자.
 
-Hopefully the view composition and extensibility offered by Om puts
-a gleam in your eye. There's more than enough here to keep you occupied for
-hours if you wish to take it further yourself.
+Om의 뷰 조합과 확장성은 정말 좋다.
+다음 섹션에서 각 교수의 class 목록을 쉬게 고칠 수 있는 방법을 알아 볼 것이다.
 
 Otherwise in the next section we'll show you how we can easily modify
 each professor's class list and make those changes visible in
 multiple locations on the screen.
 
-## Interactivity & Higher Order Components
+## 인터렉티브 & 더 복잡한 컴포넌트
 
 Let's change `resources/public/index.html` to the following:
 
