@@ -769,7 +769,7 @@ multiple locations on the screen.
 
 ## 인터렉티브 & 더 복잡한 컴포넌트
 
-Let's change `resources/public/index.html` to the following:
+`resources/public/index.html`를 다음과 같이 고치자:
 
 ```html
 <!DOCTYPE html>
@@ -785,7 +785,7 @@ Let's change `resources/public/index.html` to the following:
 </html>
 ```
 
-and `resources/public/css/style.css` to:
+`resources/public/css/style.css`는 다음과 같다:
 
 ```css
 ul li input {
@@ -796,7 +796,7 @@ ul li button {
 }
 ```
 
-Let's add `classes-view` after `registry-view`:
+`registry-view` 아래 `classes-view`를 추가하자:
 
 ```clj
 (defn classes-view [data owner]
@@ -809,23 +809,20 @@ Let's add `classes-view` after `registry-view`:
           (map #(dom/li nil %) (vals (:classes data))))))))
 ```
 
-Let's use it by adding a new `om/root` expression after the existing
-one:
+원래 있던 `om/root` 구문 아래 새로운 `om/root`를 다음과 같이 추가한다:
 
 ```clj
 (om/root classes-view app-state
   {:target (. js/document (getElementById "classes"))})
 ```
 
-Save all the files, you should see the new bits of UI.
+저장하면 새로 바뀐 UI를 볼 수 있다.
 
-Let's make class names editable inline. To accomplish this we want to
-make a reusable component that we can plug in wherever we like. This
-will be the most complicated component we have seen so far.
+class 이름을 수정할 수 있도록 하자. 이를 위해 필요할 때 어디든 넣을 수 있는 재사용 가능한 컴포넌트를 만들 것이다.
+이 컴포넌트는 지금까지 본 컴포넌트 중 가장 복잡한 형태를 가질 것이다.
 
-When the user edits a class name we should hide the original text and
-present an input field. So we need a little helper function to do
-this. After `app-state` add `display`:
+사용자가 class 이름을 변경하면 원래 텍스트는 사라지고 텍스트 필드에 있는 값이 나타나야한다.
+이 동작을 하는 핼퍼 함수를 작성하자. `app-state` 아래 `display` 함수를 다음과 같이 작성한다:
 
 ```clj
 (defn display [show]
@@ -834,34 +831,36 @@ this. After `app-state` add `display`:
     #js {:display "none"}))
 ```
 
-Every time a user presses a key while editing a class name we want to
-update the application state:
+사용자가 키를 입력해 class 이름을 바꿀 때마다 어플리케이션 state가 변경되어야 한다:
 
 ```clj
 (defn handle-change [e text owner]
   (om/transact! text (fn [_] (.. e -target -value))))
 ```
 
-When the input loses focus we want to exit editing mode:
+텍스트 필드에서 포커스가 사라지면 편집모드가 종료되야 한다:
 
 ```clj
 (defn commit-change [text owner]
   (om/set-state! owner :editing false))
 ```
 
-These are all helpers for our soon to be written `editable`
-component. `editable` takes a JavaScript string and presents it while
-also making it editable. In order for this to work the JavaScript
-string needs to support the Om cursor interface. We don't need to
-implement this ourselves but we do need to make sure that JavaScript
-strings implement `ICloneable` so that Om can do the hard work for us
-(*Note the following is for demonstration purposes only, it is not
-recommended in most real applications*. Please refer to the
-[Intermediate Tutorial](http://github.com/swannodette/om/wiki/Intermediate-Tutorial)
-for a better approach that does not require extending JavaScript
-native strings to ICloneable*).
+여기 있는 모든 함수들은 이제 작성할 `편집 가능한` 컴포넌트를 만드는데 사용될 것이다.
+`편집 가능한` 이란 자바스크립트 문자열을 받고 편집 가능한 상태를 표시해준다.
+`editable` takes a JavaScript string and presents it while
+also making it editable. 
+이렇게 동작하게 하기 위해 자바스크립트 문자열은 Om 커서 인터페이스의 도움이 필요하다.
 
-**Be sure to put these `extend-type` forms *before* the `om/root` forms.** Putting them near the top of the file will do nicely.
+In order for this to work the JavaScript string needs to support the Om cursor interface. 
+
+자바스크립 자바스크립트 문자열 `ICloneable`을 자체적으로 구현할 필요가 없다. 
+
+We don't need to implement this ourselves but we do need to make sure that JavaScript strings implement `ICloneable` so that Om can do the hard work for us (*Note the following is for demonstration purposes only, it is not recommended in most real applications*.
+
+자바스크립트 문자열을 ICloneable로 확장하지 않아도 되는 더 좋은 접근 방법은 [Intermediate Tutorial](http://github.com/swannodette/om/wiki/Intermediate-Tutorial)를 참고 해라.
+
+**`extend-type`는 `om/root` 구문 *이전*에 작성되어야 하는 것에 주의해라.**
+이런 것들은 파일 최상단에 위치하는 것이 좋다.
 
 ```clj
 (extend-type string
@@ -869,8 +868,7 @@ native strings to ICloneable*).
   (-clone [s] (js/String. s)))
 ```
 
-Sadly this is not enough because JavaScript String objects and
-JavaScript primitive strings are not the same thing:
+안타깝게도 자바스크립트 문자열 객체와 자바스크립트의 기본 문자열이 다르기 때문에 이걸로 충분하지 않다:
 
 ```clj
 (extend-type js/String
