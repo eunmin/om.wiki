@@ -846,14 +846,8 @@ class 이름을 수정할 수 있도록 하자. 이를 위해 필요할 때 어�
 ```
 
 여기 있는 모든 함수들은 이제 작성할 `editable` 컴포넌트를 만드는데 사용될 것이다.
-`editable` 컴포넌트는 자바스크립트 문자열을 받고 편집 가능한 상태를 표시해준다.
-`editable` takes a JavaScript string and presents it while
-also making it editable. 
+`editable` 컴포넌트는 편집가능한 상태라면 자바스크립트 문자열을 받고 표시 해준다.
 이렇게 동작하게 하기 위해 자바스크립트 문자열은 Om 커서 인터페이스의 도움이 필요하다.
-
-In order for this to work the JavaScript string needs to support the Om cursor interface. 
-
-자바스크립 자바스크립트 문자열 `ICloneable`을 자체적으로 구현할 필요가 없다. 
 
 We don't need to implement this ourselves but we do need to make sure that JavaScript strings implement `ICloneable` so that Om can do the hard work for us (*Note the following is for demonstration purposes only, it is not recommended in most real applications*.
 
@@ -945,12 +939,12 @@ class 명이 기본 문자열 대신 자바스크립트 문자열 객체를 사�
           (om/build-all editable (vals (:classes data))))))))
 ```
 
-That's it, save it. You should now be able to edit class titles in the
-`classes-view`. Notice that the class titles in `registry-view` stay
-perfectly in sync.
+끝났다. 저장하자. 이제 `classes-view`에 있는 class 명을 변경 할 수 있다.
+`registry-view`에 있는 class 명도 같이 바뀌는 것을 확인 할 수 있다.
 
-As a challenge render the classes in `professor-view` with `editable`
-instead of just rendering strings. It's just a one line change. If you
-get it working notice how editing the class titles from deep within
-the `registry-view` "just works". This is the modularity that Om
-cursors provide.
+문자열을 랜더링하는 대신 `editable`로 `professor-view`에 있는 class를 랜더링 했다.
+한 줄만 바꿨다.
+
+If you get it working notice how editing the class titles from deep within the `registry-view` "just works". 
+
+이것이 Om 커서가 제공하는 모듈화 방식이다.
