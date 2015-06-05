@@ -1,8 +1,12 @@
 ## Overview
 
-In Om, you keep all your application state in a single atom (the root atom). Components, however, generally do not care about the entire scope of the application state, but focus on specific parts of it.
+Om에서는 어플리케이션 state을 하나의 atom(루트 atom)에 담는다. 
+컴포넌트는 일반적으로 어플리케이션 state 전체를 다루지 않고 어플리케이션 state의 특정 부분을 다룬다.
 
-Cursors are Om's way to manage a component's focus on just the state data that it needs to operate. Cursors split one big mutable atom into smaller sub-atoms that remain in-sync with the state held in the root atom. Cursors keep a path to the data within the root atom that the component needs to deal with. Sub-cursors are produced by refining the path.
+커서는 Om에서 컴포넌트 안에서 조작이 필요한 상태 데이터를 다루는 방법이다.
+커서는 루트 atom의 상태와 동기화되는 하위 atom을 여러개 가지고 있는 하나의 큰 atom이다.
+ 
+Cursors keep a path to the data within the root atom that the component needs to deal with. Sub-cursors are produced by refining the path.
 
 Imagine a text input component: it operates on a single string (within the overall application state), renders it and can return a value back into the application state if the user changes it.
 
