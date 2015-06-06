@@ -456,9 +456,9 @@ references a DOM node. This functionality is identical to the
   ([owner korks v] ...))
 ```
 
-Sets component local state. `owner` is the backing Om
-component. `korks` is an optional key or sequence of keys. `v` is the value to
-set. Will trigger an Om re-render.
+컴포넌트 로컬 state에 값을 설정한다. `owner`는 Om backing 컴포넌트다.
+`korks`는 선택적으로 사용할 수 있는 키 또는 키 시퀀스다.
+`v`는 설정될 값이다. 이 함수가 불리면 Om 컴포넌트는 다시 랜더링 된다.
 
 ### update-state!
 
@@ -467,8 +467,7 @@ set. Will trigger an Om re-render.
   ([owner f] ...)
   ([owner korks f] ...))
 ```
-
-Takes a pure owning component, an optional sequential list of keys and a function to transition the state of the component. Conceptually analogous to React `setState`. Will schedule an Om re-render.
+Om backing 컴포넌트를 받고 선택적으로 키 시퀀스를 받는다. 그리고 업데이트 함수를 받는데 인자로 이전의 값이 넘어 오고 리턴 값으로 새로운 값을 리턴하면 로컬 state가 변경 된다. React의 `setState`와 같고 이 함수가 불리면 Om 컴포넌트는 다시 랜더링 된다.
 
 ### refresh!
 
@@ -477,7 +476,7 @@ Takes a pure owning component, an optional sequential list of keys and a functio
   ...)
 ```
 
-Utility to re-render an owner. Delegates to `update-state!`.
+`owner`를 다시 랜더링 하는 함수다. Delegates to `update-state!`.
 
 ### get-render-state
 
