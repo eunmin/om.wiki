@@ -1,69 +1,62 @@
-This tutorial assumes familiarity with Clojure or ClojureScript. If
-you are not familiar with them, we recommend going through the
-[ClojureScript tutorial for Light Table](http://github.com/swannodette/lt-cljs-tutorial)
-first. If you are entirely new to Om, you may also benefit from a quick look through the [Conceptual overview](https://github.com/omcljs/om/wiki/Conceptual-overview).
+이 튜토리얼은 클로저나 클로저스크립트에 익숙한 사람들을 대상으로 작성되었다.
+익숙하지 않다면 [ClojureScript tutorial for Light Table](http://github.com/swannodette/lt-cljs-tutorial)
+를 한번 보면 좋을 것 같다.
+Om을 처음들어 본다면 [Conceptual overview](https://github.com/omcljs/om/wiki/Conceptual-overview)를 보면 좋을 것이다. 
 
-We will use
-[Figwheel](https://github.com/bhauman/lein-figwheel) to 
-easily get an interactive environment for ClojureScript and Om.
-Figwheel does two things:
+여기서는 Om과 클로저스크립트를 인터렉티브하게 개발할 수 있는 [Figwheel](https://github.com/bhauman/lein-figwheel)를 사용한다
 
-- It automatically compiles and reloads your ClojureScript and CSS in
-  the browser as soon as you save the file, no need to refresh.
-- It connects the browser to a REPL so you can try expressions and
-  manipulate your running app. 
+Figwheel은 두가지 일을 해준다:
 
-To get started, install [Leiningen](http://leiningen.org). Then
-navigate in a terminal to the directory where you would like the tutorial
-and run the following command:
+- 클로저스크립트나 CSS 파일을 저장하면 브라우저 새로고침 없이 적용된 결과를 보여준다.
+- 브라우저와 REPL이 연결되어 REPL에서 작성하고 있는 어플리케이션 값 등을 바꿔 테스트 해볼 수 있다.
+
+사용하려면 먼저 [Leiningen](http://leiningen.org)를 설치해야한다.
+다음에는 튜토리얼을 만들 디렉토리에가서 아래와 같은 명령어를 입력한다:
 
 ```
 lein new figwheel om-tut -- --om
 ```
 
-This will create a project including Om and Figwheel in a  folder
-called `om-tut`. `cd` into it and run the following command:
+위의 커맨드를 실행하면 `om-tut` 폴더명으로 Om과 Figwheel이 포함된 프로젝트가 만들어진다.
+`cd`로 폴더 안으로 들어가 아래 명령어를 입력한다:
 
 ```
 lein figwheel 
 ```
 
-It will start auto building the ClojureScript project. The first build
-will take a few seconds. Once the build has succeeded 
-open [localhost:3449](http://localhost:3449/) in your favorite
-browser (we recommend Google Chrome as it has excellent support for
-source maps). You should see an `h1` tag with the text content `Hello
-World!` in it.
+위의 명령어는 자동으로 클로저스크립트 프로젝트를 빌드한다. 
+처음 빌드할 때는 몇 초 정도 걸린다.
+빌드가 끝나면 브라우저(구글 크롬 브라우저를 추천한다.)에 [localhost:3449](http://localhost:3449/)를 입력해본다.
+`Hello World!`내용을 가진 `h1` 태그에 화면에 보일 것이다.
 
-Open `src/om_tut/core.cljs` in your preferred editor. Change the
-`:text` value of `app-state` to be something else other than `Hello
-World!`. Save the file. Refresh your browser and you should see the
-new contents. The reason we need to refresh the browser is because
-`app-state` is defined with `defonce`. This is meant to prevent each
-reload from resetting the state. 
+아무 에디터로 `src/om_tut/core.cljs` 파일을 연다.
+`app-state` 안에 있는 `:text` 값을 `Hello World!`말고 다른 값으으로 바꾸고 저장한다.
+브라우저를 새로고침 하면 바뀐 내용을 볼 수 있다.
+브라우저를 새로고침 하지 않아도 된다고 했는데 한 이유는 `app-state`가 `defonce`로 정의 되었기 때문이다.
+`defonce`는 app-state를 다시 로딩 되는 것을 막는다.
 
-That's pretty boring isn't it? Let's do some live coding instead.
-Arrange your windows so that you can see both the Chrome window 
-and your source code at the same time.
 
-Now change `dom/h1` to `dom/p` and watch the browser window. It should
-change without the need for reloading. This changed the behavior of
-the code without affecting `app-state`. To edit `app-state` you can
-either refresh the browser to reset it, or manipulate it directly from
-the browser-connected-REPL. In the same terminal window where you
-entered `lein figwheel` you should see a REPL. If you don't, try
-refreshing your browser window. An easy way to try the REPL is:
+지루한가? 좀 더 재밌는 것을 해보자.
+브라우저와 코드 편집기를 한번에 동시에 볼 수 있도록 브라우저와 편집기 크기를 조정하고 잘 위치 시켜보자.
+
+이제 `dom/h1`를 `dom/p`로 바꾸고 브라우저를 보자.
+새로고침 없이 바뀌는 것을 볼 수 있다.
+이건 `app-state`가 변경된 것이 아니라 바로 적용되었다.
+`app-state`를 바꾸려면 바뀐 값이 적용되게 브라우저를 새로고침 하거나 
+브라우저와 연결된 REPL에서 직접 해줘야한다.
+`lein figwheel`를 입력했던 터미널에서 REPL을 볼 수 있다.
+안 보인다면 브라우저를 새로고침 해보자.
+REPL에서 다음과 같이 간단하게 테스트해보자:
 
 ```clj
 cljs.user> (js/alert "Am I connected?")
 ```
 
-You should see the alert in your browser. After you click "Ok" in the
-browser, the expression should return `nil` in the REPL. If you see
-exceptions and error messages, please troubleshoot Figwheel's Browser
-REPL before proceeding. If everything is working move from the generic
-`cljs.user` namespace to `om-tut.core` (where all our code lives) and
-then change the state:
+브라우저에서 얼럿이 뜰것이다.
+"OK"를 클릭하면 REPL에 `nil`이 리턴된것을 볼 수 있다.
+에러 메시지나 예외가 발생한다면 처리하고 다음으로 진행하자.
+모두 잘 동작한다면 `cljs.user` 네임스페이스를 `om-tut.core`(모든 코드가 이 네임스페이스에 있다)로 
+바꾸고 state를 변경해보자:
 
 ```clj
 cljs.user=> (in-ns 'om-tut.core)
