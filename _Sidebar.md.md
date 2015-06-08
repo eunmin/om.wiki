@@ -1,5 +1,5 @@
 # Tutorials
-* [Basic Tutorial](Basic-Tutorial)
+* [기본 튜토리얼](기본_튜토리얼)
 * [Intermediate Tutorial](Intermediate-Tutorial)
 * [Advanced Tutorial](Advanced-Tutorial)
 
