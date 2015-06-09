@@ -1,32 +1,25 @@
-For this next tutorial we're going to get a bit more
-ambitious. We're going to build an Om front end to a simple
-[Ring](http://github.com/ring-clojure) + [Compojure](https://github.com/weavejester/compojure) application that talks to
-[Datomic](http://datomic.com) for persistence. You can of course swap
-in another database, but Datomic is particularly easy to use from
-Clojure and also provides time travel capabilities making it quite
-nice to pair with Om.
+이 튜토리얼에서는 [Datomic](http://datomic.com) 데이터베이스와 [Ring](http://github.com/ring-clojure) + [Compojure](https://github.com/weavejester/compojure) 서버로 Om 프론트앤드를 만들어 본다.
+물론 다른 데이터베이스를 사용할 수 있지만 Datamic은 클로저에서 사용하기 좋고 Om과 같이 사용했을 때 뛰어난 생산성을 보여준다.
 
-First download a copy of
-[Datomic Free](http://my.datomic.com/downloads/free). You might get an
-error with versions of Datomic later than `0.9.5130`, so try that one
-first (seems to be working as of `0.9.5130`). Unzip it and run the
-following inside the directory:
+먼저 [Datomic Free](http://my.datomic.com/downloads/free) 버전을 다운로드 하자.
+Datomic `0.9.5130` 이후에 나온 버전에서는 에러가 나기 때문에 `0.9.5130` 버전을 사용하자.
+압축을 풀고 아래의 명령어로 Datomic을 실행하자.
 
 ```
 bin/transactor config/samples/free-transactor-template.properties
 ```
 
-This will start up the Datomic transactor.
+명령어를 실행하고 나면 Datomic 트랜잭터가 실행된다.
 
-Now in some other directory run the following to generate the tutorial
-from the `om-intermediate-template` Lein template:
+다른 디랙토리에 가서 `om-intermediate-template` Lein 탬플릿으로 튜토리얼에 사용할 프로젝트를
+생성하자:
 
 ```
 lein new om-intermediate-template om-async
 ```
 
-`cd` into `om-async` and launch a Lein repl with `lein repl`. Once the
-repl is up run the following:
+`om-async` 폴더에 들어가서 `lein repl`을 실행하자. 
+REPL이 실행되면 아래 명령어를 입력한다:
 
 ```
 user=> (use 'om-async.util)
@@ -34,17 +27,15 @@ nil
 user=> (init-db)
 :done
 ```
+이제 튜토리얼에서 사용할 데이터베이스가 생성되었다. REPL을 종료하자.
 
-The tutorial database now exists and is populated. Quit the
-REPL.
+에러가 나면 더 먼저나온 Datomic Free 버전을 사용해본다.
 
-If you got an error, try an earlier version of Datomic Free.
-
-We don't have time to cover all the details of Ring or Datomic here
-but hopefully you get the basic idea. If you're curious about Datomic
-I highly recommend Jonas Enlund's
-[tutorial](http://www.learndatalogtoday.org) and the
-[Day of Datomic](http://github.com/Datomic/day-of-datomic) tutorial.
+시간관계상 Ring과 Datomic에 대한 자세한 내용은 다루지 못하지만 기본적인 것들은 자연스럽게 
+알게 될 것이다. Datomic에 대해 좀 더 자세히 알고 싶다면 Jonas Enlund이 쓴
+[튜토리얼](http://www.learndatalogtoday.org)과
+[Day of Datomic](http://github.com/Datomic/day-of-datomic)을 
+참고 하면 좋다.
 
 We will use [Figwheel](https://github.com/bhauman/lein-figwheel) to
 reload our front end ClojureScript while we code. Figwheel uses a
