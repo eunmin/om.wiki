@@ -1,6 +1,6 @@
 # Tutorials
-* [기본 튜토리얼](기본 튜토리얼)
-* [Intermediate Tutorial](Intermediate-Tutorial)
+* [기초 튜토리얼](기초 튜토리얼)
+* [중급 튜토리얼](중급 튜토리얼)
 * [Advanced Tutorial](Advanced-Tutorial)
 
 # Om's Design
